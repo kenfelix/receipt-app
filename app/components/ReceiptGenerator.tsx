@@ -2,20 +2,32 @@
 
 import React, { useState, useRef } from 'react';
 import { toPng } from 'html-to-image';
-import { ReceiptTemplateType, ThePlaceDetails, ThePlaceItem, SparDetails, SparItem } from '../types/receipt';
+import {
+  ReceiptTemplateType,
+  ThePlaceDetails,
+  ThePlaceItem,
+  SparDetails,
+  SparItem,
+  KfcDetails,
+  KfcItem,
+} from '../types/receipt';
 import {
   defaultThePlaceDetails,
   defaultThePlaceItems,
   defaultSparDetails,
   defaultSparItems,
+  defaultKfcDetails,
+  defaultKfcItems,
 } from '../utils/receiptPresets';
 import ThePlaceReceipt from './templates/ThePlaceReceipt';
 import SparReceipt from './templates/SparReceipt';
+import KfcReceipt from './templates/KfcReceipt';
 import ThePlaceForm from './forms/ThePlaceForm';
 import SparForm from './forms/SparForm';
+import KfcForm from './forms/KfcForm';
 
 export default function ReceiptGenerator() {
-  const [activeTemplate, setActiveTemplate] = useState<ReceiptTemplateType>('spar');
+  const [activeTemplate, setActiveTemplate] = useState<ReceiptTemplateType>('kfc');
   const [isDownloading, setIsDownloading] = useState(false);
 
   // The Place State
@@ -26,6 +38,10 @@ export default function ReceiptGenerator() {
   const [sparDetails, setSparDetails] = useState<SparDetails>(defaultSparDetails);
   const [sparItems, setSparItems] = useState<SparItem[]>(defaultSparItems);
   const [sparLogoVariant, setSparLogoVariant] = useState<'thermal' | 'color'>('thermal');
+
+  // KFC State
+  const [kfcDetails, setKfcDetails] = useState<KfcDetails>(defaultKfcDetails);
+  const [kfcItems, setKfcItems] = useState<KfcItem[]>(defaultKfcItems);
 
   // Ref to the active receipt DOM element for html-to-image capture
   const receiptRef = useRef<HTMLDivElement | null>(null);
@@ -45,6 +61,13 @@ export default function ReceiptGenerator() {
     }
   };
 
+  const handleResetKfc = () => {
+    if (confirm("Reset KFC details to reference receipt preset?")) {
+      setKfcDetails(defaultKfcDetails);
+      setKfcItems(defaultKfcItems);
+    }
+  };
+
   // Image Download handler
   const handleDownload = async () => {
     const node = receiptRef.current;
@@ -60,7 +83,9 @@ export default function ReceiptGenerator() {
       });
 
       const receiptNumber =
-        activeTemplate === 'spar'
+        activeTemplate === 'kfc'
+          ? kfcDetails.invNo
+          : activeTemplate === 'spar'
           ? sparDetails.receiptNumber
           : thePlaceDetails.receiptNumber;
 
@@ -78,6 +103,13 @@ export default function ReceiptGenerator() {
     }
   };
 
+  const activeTemplateLabel =
+    activeTemplate === 'kfc'
+      ? 'KFC POS Template'
+      : activeTemplate === 'spar'
+      ? 'SPAR POS Template'
+      : 'The Place Template';
+
   return (
     <div className="min-h-screen bg-slate-100 text-slate-800 flex flex-col">
       {/* Top Application Bar */}
@@ -94,7 +126,23 @@ export default function ReceiptGenerator() {
           </div>
 
           {/* Template Selection Tabs */}
-          <div className="flex items-center bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+          <div className="flex flex-wrap items-center justify-center bg-slate-100 p-1.5 rounded-xl border border-slate-200 gap-1">
+            <button
+              type="button"
+              onClick={() => setActiveTemplate('kfc')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
+                activeTemplate === 'kfc'
+                  ? 'bg-white text-rose-700 shadow-sm ring-1 ring-slate-200'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+              KFC Nigeria
+              <span className="text-[10px] bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded font-medium">
+                New ✨
+              </span>
+            </button>
+
             <button
               type="button"
               onClick={() => setActiveTemplate('spar')}
@@ -106,9 +154,6 @@ export default function ReceiptGenerator() {
             >
               <span className="w-2.5 h-2.5 rounded-full bg-red-600"></span>
               SPAR Supermarket
-              <span className="text-[10px] bg-red-100 text-red-700 px-1.5 py-0.5 rounded font-medium">
-                New ✨
-              </span>
             </button>
 
             <button
@@ -136,7 +181,7 @@ export default function ReceiptGenerator() {
               <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span>📝 Receipt Editor</span>
                 <span className="text-xs px-2.5 py-1 rounded-full font-semibold uppercase bg-slate-100 text-slate-600">
-                  {activeTemplate === 'spar' ? 'SPAR POS Template' : 'The Place Template'}
+                  {activeTemplateLabel}
                 </span>
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -145,7 +190,15 @@ export default function ReceiptGenerator() {
             </div>
           </div>
 
-          {activeTemplate === 'spar' ? (
+          {activeTemplate === 'kfc' ? (
+            <KfcForm
+              details={kfcDetails}
+              items={kfcItems}
+              setDetails={setKfcDetails}
+              setItems={setKfcItems}
+              onResetDefault={handleResetKfc}
+            />
+          ) : activeTemplate === 'spar' ? (
             <SparForm
               details={sparDetails}
               items={sparItems}
@@ -198,7 +251,13 @@ export default function ReceiptGenerator() {
 
           {/* Receipt Canvas Container */}
           <div className="w-full flex items-center justify-center p-3 sm:p-6 bg-slate-200/70 rounded-2xl border border-dashed border-slate-300">
-            {activeTemplate === 'spar' ? (
+            {activeTemplate === 'kfc' ? (
+              <KfcReceipt
+                details={kfcDetails}
+                items={kfcItems}
+                receiptRef={receiptRef}
+              />
+            ) : activeTemplate === 'spar' ? (
               <SparReceipt
                 details={sparDetails}
                 items={sparItems}

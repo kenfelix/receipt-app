@@ -1,4 +1,4 @@
-export type ReceiptTemplateType = 'theplace' | 'spar';
+export type ReceiptTemplateType = 'theplace' | 'spar' | 'kfc';
 
 // --- The Place Types ---
 export interface ThePlaceItem {
@@ -54,4 +54,48 @@ export interface SparDetails {
   thankYouMessage: string;
   feedbackEmail: string;
   barcodeText: string;
+}
+
+// --- KFC Types ---
+export interface KfcSubItem {
+  id: string;
+  name: string;
+  qty: number;
+}
+
+export interface KfcItem {
+  id: string;
+  name: string;
+  price: number;
+  qty: number;
+  discount: number;
+  isCombo?: boolean;
+  subItems?: KfcSubItem[];
+}
+
+export interface KfcDetails {
+  brandTitle: string;
+  companyName: string;
+  branchName: string;
+  addressLine1: string;
+  addressLine2: string;
+  phoneNumber: string;
+  posLocation: string;
+  tinNumber: string;
+  strNumber: string;
+  invoiceTitle: string;
+  invNo: string;
+  ordNo: string;
+  dateTime: string;
+  posNo: string;
+  staff: string;
+  table: string;
+  customerRef: string;
+  tokenNo: string;
+  secondaryCustomerRef: string;
+  orderType: string;
+  vatRate: number;
+  consTaxRate: number;
+  paymentMethod: string;
+  qrCodeText: string;
 }

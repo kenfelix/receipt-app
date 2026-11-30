@@ -1,4 +1,11 @@
-import { ThePlaceDetails, ThePlaceItem, SparDetails, SparItem } from '../types/receipt';
+import {
+  ThePlaceDetails,
+  ThePlaceItem,
+  SparDetails,
+  SparItem,
+  KfcDetails,
+  KfcItem,
+} from '../types/receipt';
 
 export const defaultThePlaceDetails: ThePlaceDetails = {
   storeName: "The Place Restaurant Alausa Lagos.",
@@ -82,5 +89,59 @@ export const defaultSparItems: SparItem[] = [
     qty: 1,
     unitPrice: 1250.00,
     taxCat: "A",
+  },
+];
+
+export const defaultKfcDetails: KfcDetails = {
+  brandTitle: "KFC,",
+  companyName: "Devyani International Nigeria LTD.",
+  branchName: "KFC - APAPA MALL",
+  addressLine1: "Shop 19 & 20 Apapa Mall",
+  addressLine2: "Parklane, Apapa.",
+  phoneNumber: "09010400400",
+  posLocation: "Logos",
+  tinNumber: "02622259-0001/VIV14NCR",
+  strNumber: "10120",
+  invoiceTitle: "INVOICE",
+  invNo: "0020021548",
+  ordNo: "N0302026010749",
+  dateTime: "11/22/26 12:58",
+  posNo: "N03002",
+  staff: "DOMINC ,N03011",
+  table: "2",
+  customerRef: "8184142567--42992697",
+  tokenNo: "10",
+  secondaryCustomerRef: "8184142567 42992697",
+  orderType: "*DINE-IN*",
+  vatRate: 7.5,
+  consTaxRate: 5,
+  paymentMethod: "ZENITH",
+  qrCodeText: "INV:0020021548|ORD:N0302026010749|STR:10120|AMT:16398.00",
+};
+
+export const defaultKfcItems: KfcItem[] = [
+  {
+    id: "1",
+    name: "5 IN 1 BOX MEAL",
+    price: 14399.11,
+    qty: 1,
+    discount: 0,
+    isCombo: true,
+    subItems: [
+      { id: "1-1", name: "KFC Hot Wings 2", qty: 1 },
+      { id: "1-2", name: "DOUBLE ZINGER BU", qty: 1 },
+      { id: "1-3", name: "FRIES-XTRA LARGE", qty: 1 },
+      { id: "1-4", name: "COB-HC 1 PIECES", qty: 1 },
+      { id: "1-5", name: "PEPSI 500ML(PET", qty: 1 },
+    ],
+  },
+  {
+    id: "2",
+    name: "Packaging Item",
+    price: 176.89,
+    qty: 1,
+    discount: 0,
+    isCombo: false,
+    subItems: [],
   },
 ];
